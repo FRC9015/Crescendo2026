@@ -18,6 +18,32 @@ public final class Constants {
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
+  public static final class ShooterConstants {
+    // Hardware values from the 2024 Crescendo shooter.
+    public static final int TOP_MOTOR_ID = 51;
+    public static final int BOTTOM_MOTOR_ID = 52;
+    public static final double MAX_RPM = 6784.0;
+    public static final int CURRENT_LIMIT_AMPS = 40;
+    public static final double FLYWHEEL_RPM_TOLERANCE = 100.0;
+    public static final double MAX_OUTPUT_VOLTS = 10.0;
+
+    // The 2024 code used neither motor inverted. Positive RPM is the shooting direction.
+    public static final boolean TOP_INVERTED = false;
+    public static final boolean BOTTOM_INVERTED = false;
+    public static final double NOMINAL_VOLTAGE = 12.0;
+    public static final int STATUS_PERIOD_MS = 20;
+    public static final int TEMPERATURE_PERIOD_MS = 100;
+    public static final int CONFIG_RETRIES = 5;
+
+    // Initial onboard velocity gains; tune on the robot. These are not TalonFX gains.
+    // PID output is duty cycle; kS is volts and kV is volts per RPM.
+    public static final double KP = 25 / MAX_RPM;
+    public static final double KI = 0.0;
+    public static final double KD = 0.0;
+    public static final double KS = 0.0;
+    public static final double KV = NOMINAL_VOLTAGE / MAX_RPM;
+  }
+
   public static enum Mode {
     /** Running on a real robot. */
     REAL,

@@ -2,6 +2,13 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "type": "java",
+      "name": "tet",
+      "request": "launch",
+      "mainClass": "frc.robot.subsystems.shooter.tet",
+      "projectName": "Crescendo2026"
+    },
+    {
       "type": "wpilib",
       "name": "WPILib Desktop Debug",
       "request": "launch",
